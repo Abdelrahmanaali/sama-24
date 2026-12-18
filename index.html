@@ -351,17 +351,28 @@
 
 
     .mohy-stage { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; min-height:360px; display:grid; place-items:center; overflow:hidden; }
-    .mohy-scene { position:relative; width:min(100%,430px); min-height:300px; display:flex; align-items:center; justify-content:space-around; gap:12px; }
-    .mohy-person { display:flex; flex-direction:column; align-items:center; z-index:2; }
-    .mohy-person svg { width:150px; height:180px; }
-    .name-tag { background:#f5f5f7; color:#17171b; border-radius:6px; padding:5px 12px; font:700 12px 'JetBrains Mono',monospace; margin-top:-4px; }
+    .mohy-scene { position:relative; width:min(100%,470px); min-height:310px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .mohy-counter { position:relative; width:112px; height:120px; flex:0 0 112px; align-self:center; }
+    .counter-label { display:block; color:var(--muted); font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; text-align:center; margin-bottom:7px; }
+    .counter-top { height:12px; border-radius:5px; background:#d6b58e; border:2px solid #9b7858; }
+    .counter-front { height:68px; background:linear-gradient(90deg,#b98b62,#d6b18a); border:2px solid #9b7858; border-top:0; border-radius:0 0 7px 7px; }
+    .counter-cash { position:absolute; top:43px; left:37px; color:#fff; font:800 19px 'JetBrains Mono',monospace; opacity:.75; }
+    .mohy-person { position:absolute; left:35%; top:42px; display:flex; flex-direction:column; align-items:center; z-index:2; animation:mohyWalk 6.4s ease-in-out infinite; }
+    .mohy-person svg { width:132px; height:164px; }
+    .name-tag { background:#f5f5f7; color:#17171b; border-radius:6px; padding:5px 12px; font:700 12px 'JetBrains Mono',monospace; margin-top:-4px; white-space:nowrap; }
     .mohy-subtitle { color:var(--accent-2); font:600 11px 'JetBrains Mono',monospace; margin-top:5px; }
-    .money-slip { position:absolute; left:24%; top:36%; color:#f5f5f7; background:#e4002b; padding:8px 10px; font:700 10px 'JetBrains Mono',monospace; transform:rotate(-8deg); animation:deduction 3.6s ease-in-out infinite; }
-    .milk-transfer { position:absolute; right:5%; top:39%; display:flex; gap:4px; animation:milkArrives 3.6s ease-in-out infinite; }
-    .milk-bottle { font-size:28px; filter:drop-shadow(0 4px 5px #0005); }
-    .team-label { position:absolute; right:0; bottom:24px; color:var(--muted); font:10px 'JetBrains Mono',monospace; letter-spacing:.1em; }
-    @keyframes deduction { 0%,15% { transform:translate(0,0) rotate(-8deg); opacity:1; } 45%,100% { transform:translate(80px,15px) rotate(8deg); opacity:.2; } }
-    @keyframes milkArrives { 0%,40% { transform:translateX(-55px); opacity:0; } 62%,100% { transform:translateX(0); opacity:1; } }
+    .money-slip { position:absolute; left:22%; top:37%; color:#17171b; background:#f3d58b; border:1px solid #c39a49; border-radius:3px; padding:8px 10px; font:700 9px 'JetBrains Mono',monospace; transform:rotate(-8deg); animation:moneyHandoff 6.4s ease-in-out infinite; z-index:4; }
+    .milk-transfer { position:absolute; right:1%; top:42%; display:flex; gap:3px; opacity:0; animation:milkDelivery 6.4s ease-in-out infinite; }
+    .milk-bottle { font-size:27px; filter:drop-shadow(0 4px 5px #0005); }
+    .team-label { position:absolute; right:0; bottom:20px; color:var(--muted); font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
+    .step-mark { position:absolute; top:15px; color:var(--accent-2); font:700 10px 'JetBrains Mono',monospace; opacity:0; }
+    .step-one { left:38%; animation:stepOne 6.4s infinite; }
+    .step-two { right:12%; animation:stepTwo 6.4s infinite; }
+    @keyframes mohyWalk { 0%,22% { transform:translateX(0); } 30% { transform:translateX(12px) rotate(-2deg); } 37% { transform:translateX(25px) rotate(2deg); } 44%,82% { transform:translateX(50px); } 90%,100% { transform:translateX(0); } }
+    @keyframes moneyHandoff { 0%,8% { transform:translate(0,0) rotate(-8deg); opacity:1; } 22%,32% { transform:translate(70px,5px) rotate(5deg); opacity:1; } 40%,100% { transform:translate(88px,18px) rotate(8deg); opacity:0; } }
+    @keyframes milkDelivery { 0%,44% { transform:translateX(-65px); opacity:0; } 58%,82% { transform:translateX(0); opacity:1; } 92%,100% { transform:translateX(0); opacity:0; } }
+    @keyframes stepOne { 0%,23%,100% { opacity:0; } 27%,34% { opacity:1; } }
+    @keyframes stepTwo { 0%,34%,100% { opacity:0; } 38%,46% { opacity:1; } }
     .time-interlude { min-height:68vh; text-align:center; }
     .time-interlude-inner { width:min(100%,800px); margin:auto; }
     .time-number { font:800 clamp(3.2rem,9vw,7rem)/1 'Bricolage Grotesque',sans-serif; letter-spacing:-.06em; margin:20px 0; }
@@ -591,23 +602,31 @@
       <p>This was the starting point of your journey, and you were lucky to have the chance to start your career early. You got to learn, grow, and find your feet while building your career sooner than most.</p>
       <p>And despite your deductions — apparently management had to make sure your team could afford milk. One deduction from Mohamed Mohy, several milk bottles for everybody. A fair trade, apparently.</p>
     </div>
-    <div class="mohy-stage reveal-right" aria-label="Mohamed Mohy takes a deduction and gives milk bottles to the team">
+    <div class="mohy-stage reveal-right" aria-label="Mohy takes Sama's money at the counter, walks two steps to the right, and gives the company milk">
       <div class="mohy-scene">
+        <div class="mohy-counter">
+          <span class="counter-label">SAMA'S MONEY</span>
+          <div class="counter-top"></div>
+          <div class="counter-front"></div>
+          <span class="counter-cash">EGP</span>
+        </div>
         <div class="mohy-person">
-          <svg viewBox="0 0 150 180" role="img" aria-label="Mohy holding a deduction slip">
-            <circle cx="75" cy="38" r="25" fill="#bd8968"/>
-            <path d="M50 36 Q53 5 81 12 Q105 16 101 43 Q91 25 67 29Z" fill="#25232a"/>
-            <path d="M42 166 Q39 83 75 78 Q111 83 108 166Z" fill="#ff5c35"/>
-            <path d="M52 103 L20 128 L9 113 M99 103 L126 126" fill="none" stroke="#bd8968" stroke-width="12" stroke-linecap="round"/>
-            <rect x="2" y="99" width="38" height="27" rx="3" fill="#f5f5f7" stroke="#27272f" stroke-width="2"/>
-            <path d="M9 107 H31 M9 114 H26" stroke="#e4002b" stroke-width="2"/>
+          <svg viewBox="0 0 150 180" role="img" aria-label="Mohamed Mohy with a beard, wearing a white shirt">
+            <path d="M43 39 Q38 5 76 7 Q111 8 108 47 L103 88 L48 88Z" fill="#24232a"/>
+            <circle cx="76" cy="48" r="27" fill="#bd8968"/>
+            <path d="M50 43 Q55 13 82 19 Q100 20 103 44 Q89 31 66 34Z" fill="#24232a"/>
+            <path d="M53 58 Q57 83 76 83 Q96 82 100 57 Q91 69 76 68 Q62 69 53 58Z" fill="#34231f"/>
+            <path d="M41 168 Q39 91 76 86 Q113 91 111 168Z" fill="#f8f8f5" stroke="#d6d6d0" stroke-width="1.5"/>
+            <path d="M52 103 L24 125 L11 112 M100 103 L124 123" fill="none" stroke="#bd8968" stroke-width="12" stroke-linecap="round"/>
+            <path d="M64 91 L76 111 L88 91" fill="none" stroke="#deded8" stroke-width="2"/>
           </svg>
           <span class="name-tag">Mohamed Mohy</span>
           <span class="mohy-subtitle">2ader w y3mlha</span>
         </div>
-        <div class="money-slip">DEDUCTION</div>
+        <div class="money-slip">SAMA'S MONEY</div>
         <div class="milk-transfer"><span class="milk-bottle">🥛</span><span class="milk-bottle">🥛</span><span class="milk-bottle">🥛</span></div>
-        <div class="team-label">TEAM MILK FUND</div>
+        <div class="team-label">COMPANY MILK DELIVERY</div>
+        <div class="step-mark step-one">1</div><div class="step-mark step-two">2</div>
       </div>
     </div>
   </section>
@@ -622,7 +641,7 @@
     </div>
     <div class="laptop-stage reveal">
       <div class="laptop-actor">
-        <svg class="laptop-svg" viewBox="0 0 320 220" role="img" aria-label="Animated scene: a woman hears a laptop ringing, picks it up, and answers alo">
+        <svg class="laptop-svg" viewBox="0 0 320 220" role="img" aria-label="Sama in a baby pink pullover picks up a closed laptop and holds it to her ear to answer alo">
           <defs>
             <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3e635" stop-opacity=".32"/><stop offset="1" stop-color="#ff5c35" stop-opacity=".16"/></linearGradient>
           </defs>
@@ -630,12 +649,12 @@
           <path d="M24 184 H296" stroke="#52525b" stroke-width="5" stroke-linecap="round"/>
           <path d="M48 188 H272" stroke="#27272f" stroke-width="8" stroke-linecap="round"/>
           <!-- seated Sama -->
-          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#a78bfa" opacity=".95"/>
-          <path d="M121 181 L111 205 M176 181 L189 205" stroke="#a1a1aa" stroke-width="12" stroke-linecap="round"/>
+          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#f3c6d8" opacity=".98"/>
+          <path d="M121 181 L111 205 M176 181 L189 205" stroke="#d6a27d" stroke-width="12" stroke-linecap="round"/>
           <g class="person-head">
-            <path d="M112 65 Q105 25 139 24 Q174 25 168 72 L164 107 Q157 91 153 75 L119 75 Q117 93 109 104Z" fill="#27272f"/>
+            <path d="M108 67 Q99 20 139 18 Q180 20 171 75 L166 116 Q159 91 153 73 L119 73 Q116 98 105 111Z" fill="#27272f"/>
             <circle cx="139" cy="62" r="25" fill="#d6a27d"/>
-            <path d="M114 55 Q117 28 143 32 Q160 34 164 55 Q148 45 128 50Z" fill="#27272f"/>
+            <path d="M111 53 Q116 24 143 29 Q165 31 168 56 Q149 44 127 48Z" fill="#27272f"/>
             <circle cx="148" cy="64" r="2.4" fill="#27272f"/>
             <path d="M150 76 Q156 80 160 75" stroke="#7c3f32" stroke-width="2" fill="none" stroke-linecap="round"/>
           </g>
@@ -644,13 +663,12 @@
             <path d="M164 112 C183 122 190 137 191 153" stroke="#d6a27d" stroke-width="13" stroke-linecap="round" fill="none"/>
             <circle cx="191" cy="153" r="7" fill="#d6a27d"/>
           </g>
-          <!-- laptop body, initially on desk, then lifted to ear -->
+          <!-- closed laptop: a slim lid, never an open screen -->
           <g class="laptop-base">
             <g class="laptop-ring">
-              <rect x="38" y="129" width="83" height="54" rx="6" fill="#27272f" stroke="#a3e635" stroke-width="2.5"/>
-              <rect x="44" y="135" width="71" height="42" rx="3" fill="url(#screenGlow)"/>
-              <path d="M29 185 H130 L122 193 H37Z" fill="#52525b" stroke="#71717a" stroke-width="1.5"/>
-              <path d="M61 155 H98 M61 163 H91" stroke="#a3e635" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <rect x="38" y="151" width="88" height="12" rx="4" fill="#d8dbe2" stroke="#737987" stroke-width="2"/>
+              <path d="M48 155 H116" stroke="#aeb4c0" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="82" cy="157" r="1.5" fill="#737987"/>
             </g>
           </g>
           <g class="call-rings" fill="none" stroke="#ff5c35" stroke-width="3" stroke-linecap="round">
