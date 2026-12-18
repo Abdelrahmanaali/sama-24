@@ -199,6 +199,26 @@
     .reveal-right { opacity: 0; transform: translateX(48px); transition: all 0.85s cubic-bezier(0.22,1,0.36,1); }
     .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
 
+    /* Each chapter gets its own entrance rhythm; Zamalek road/bike styles remain untouched. */
+    @keyframes chapterSnap { 0% { opacity:0; transform:scale(.86) rotate(-2deg); } 70% { opacity:1; transform:scale(1.025) rotate(.4deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+    @keyframes chapterRise { 0% { opacity:0; transform:translateY(55px); filter:blur(7px); } 100% { opacity:1; transform:translateY(0); filter:blur(0); } }
+    @keyframes chapterSlide { 0% { opacity:0; transform:translateX(-70px) skewX(-5deg); } 100% { opacity:1; transform:translateX(0) skewX(0); } }
+    @keyframes chapterFlip { 0% { opacity:0; transform:perspective(700px) rotateY(18deg) translateY(20px); } 100% { opacity:1; transform:perspective(700px) rotateY(0) translateY(0); } }
+    @keyframes chapterBounce { 0% { opacity:0; transform:translateY(35px) scale(.94); } 65% { opacity:1; transform:translateY(-9px) scale(1.015); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes chapterDrift { 0% { opacity:0; transform:translateX(45px) rotate(2deg); } 100% { opacity:1; transform:translateX(0) rotate(0); } }
+    @keyframes chapterZoom { 0% { opacity:0; transform:scale(.78); filter:blur(5px); } 100% { opacity:1; transform:scale(1); filter:blur(0); } }
+    section[data-chapter="01 / 09"] .reveal.visible, section[data-chapter="01 / 09"] .reveal-left.visible, section[data-chapter="01 / 09"] .reveal-right.visible { animation:chapterSnap .9s cubic-bezier(.2,.9,.25,1) both; }
+    section[data-chapter="02 / 09"] .reveal.visible, section[data-chapter="02 / 09"] .reveal-left.visible, section[data-chapter="02 / 09"] .reveal-right.visible { animation:chapterRise .85s ease-out both; }
+    section[data-chapter="03 / 09"] .reveal.visible, section[data-chapter="03 / 09"] .reveal-left.visible, section[data-chapter="03 / 09"] .reveal-right.visible { animation:chapterSlide .8s cubic-bezier(.16,1,.3,1) both; }
+    section[data-chapter="04 / 09"] .reveal.visible, section[data-chapter="04 / 09"] .reveal-left.visible, section[data-chapter="04 / 09"] .reveal-right.visible { animation:chapterFlip .95s ease-out both; }
+    section[data-chapter="05 / 09"] .reveal.visible, section[data-chapter="05 / 09"] .reveal-left.visible, section[data-chapter="05 / 09"] .reveal-right.visible { animation:chapterBounce .9s cubic-bezier(.2,.8,.2,1) both; }
+    section[data-chapter="06 / 09"] .reveal.visible, section[data-chapter="06 / 09"] .reveal-left.visible, section[data-chapter="06 / 09"] .reveal-right.visible { animation:chapterDrift .85s ease-out both; }
+    section[data-chapter="07 / 09"] .reveal.visible, section[data-chapter="07 / 09"] .reveal-left.visible, section[data-chapter="07 / 09"] .reveal-right.visible { animation:chapterZoom .8s cubic-bezier(.2,.9,.3,1) both; }
+    section[data-chapter="09 / 09"] .reveal.visible, section[data-chapter="09 / 09"] .reveal-left.visible, section[data-chapter="09 / 09"] .reveal-right.visible { animation:chapterSnap .9s cubic-bezier(.2,.9,.25,1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      section[data-chapter] .reveal.visible, section[data-chapter] .reveal-left.visible, section[data-chapter] .reveal-right.visible { animation:none !important; opacity:1; filter:none; transform:none; }
+    }
+
     /* Cards & Grids */
     .split {
       display: grid;
@@ -273,41 +293,60 @@
     }
     .bento-label { color: var(--muted); font-size: 14px; }
 
-    /* Laptop as Phone Animated Graphic */
+    /* Laptop call: ring, pick up, answer. Entire sequence is CSS/SVG (no video needed). */
     .laptop-stage {
-      background: var(--surface);
+      background: radial-gradient(ellipse at 50% 100%, rgba(163,230,53,.10), transparent 58%), var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px 24px;
+      padding: 28px 24px 30px;
       text-align: center;
       margin-top: 24px;
       position: relative;
       overflow: hidden;
     }
-    .laptop-actor {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+    .laptop-stage::before, .laptop-stage::after {
+      content: ""; position: absolute; width: 180px; height: 180px; border: 1px solid rgba(163,230,53,.12);
+      border-radius: 50%; left: 50%; top: 42%; transform: translate(-50%,-50%); pointer-events: none;
     }
-    .laptop-svg {
-      width: 180px;
-      height: 140px;
-      transform-origin: center;
-      animation: phoneCall 2.6s ease-in-out infinite;
+    .laptop-stage::after { width: 260px; height: 260px; border-color: rgba(255,92,53,.10); }
+    .laptop-actor { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1; }
+    .laptop-svg { width: min(100%, 390px); height: auto; overflow: visible; }
+    .call-wave { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-2); letter-spacing: .08em; }
+    .call-status { min-height: 22px; color: var(--muted); font-size: 13px; }
+    .laptop-base { transform-box: fill-box; transform-origin: 50% 50%; animation: laptopPickup 6.8s ease-in-out infinite; }
+    .laptop-ring { transform-box: fill-box; transform-origin: 50% 50%; animation: laptopRing 6.8s ease-in-out infinite; }
+    .person-arm { transform-box: view-box; transform-origin: 168px 111px; animation: personPickup 6.8s ease-in-out infinite; }
+    .person-head { transform-box: view-box; transform-origin: 137px 61px; animation: personAnswer 6.8s ease-in-out infinite; }
+    .hello-bubble { opacity: 0; animation: helloPop 6.8s ease-in-out infinite; }
+    .call-rings { opacity: 0; animation: ringWaves 6.8s ease-in-out infinite; }
+    @keyframes laptopRing {
+      0%, 7%, 17%, 100% { transform: translate(0,0) rotate(0); }
+      2%, 6%, 10%, 14% { transform: translate(-3px,0) rotate(-2deg); }
+      4%, 8%, 12%, 16% { transform: translate(3px,0) rotate(2deg); }
+      20%, 100% { transform: translate(0,0) rotate(0); }
     }
-    @keyframes phoneCall {
-      0%, 100% { transform: rotate(-18deg) translateY(0px); }
-      25% { transform: rotate(-6deg) translateY(-10px); }
-      50% { transform: rotate(-22deg) translateY(-4px); }
-      75% { transform: rotate(-10deg) translateY(-8px); }
+    @keyframes ringWaves { 0%, 2%, 18%, 100% { opacity: 0; } 5%, 13% { opacity: 1; } }
+    @keyframes laptopPickup {
+      0%, 19% { transform: translate(0,0) rotate(0); }
+      30%, 38% { transform: translate(-20px,-44px) rotate(-16deg); }
+      48%, 72% { transform: translate(-20px,-44px) rotate(-16deg); }
+      82%, 100% { transform: translate(0,0) rotate(0); }
     }
-    .call-wave {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent-2);
-      letter-spacing: 0.08em;
-      animation: pulse 1.2s infinite;
+    @keyframes personPickup {
+      0%, 22%, 82%, 100% { transform: rotate(0); }
+      36%, 72% { transform: rotate(-54deg); }
+    }
+    @keyframes personAnswer {
+      0%, 25%, 82%, 100% { transform: rotate(0); }
+      38%, 72% { transform: rotate(-7deg); }
+    }
+    @keyframes helloPop {
+      0%, 47%, 73%, 100% { opacity: 0; transform: translateY(8px) scale(.85); }
+      53%, 68% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .laptop-base, .laptop-ring, .person-arm, .person-head, .hello-bubble, .call-rings { animation: none !important; }
+      .laptop-base { transform: translate(-20px,-44px) rotate(-16deg); }
     }
 
     /* Zamalek Section */
@@ -544,15 +583,47 @@
 
     <div class="laptop-stage reveal">
       <div class="laptop-actor">
-        <svg class="laptop-svg" viewBox="0 0 200 150" fill="none">
-          <rect x="42" y="22" width="116" height="76" rx="10" fill="#27272f" stroke="#a3e635" stroke-width="3"/>
-          <rect x="52" y="32" width="96" height="56" rx="4" fill="#111115"/>
-          <path d="M24 108 H176 L164 124 H36 L24 108 Z" fill="#3f3f46"/>
-          <path d="M168 38 C178 48, 178 68, 168 78" stroke="#ff5c35" stroke-width="3" stroke-linecap="round"/>
-          <path d="M178 28 C194 44, 194 72, 178 88" stroke="#ff5c35" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <svg class="laptop-svg" viewBox="0 0 320 220" role="img" aria-label="Animated scene: a person hears a laptop ringing, picks it up, and answers hello">
+          <defs>
+            <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3e635" stop-opacity=".32"/><stop offset="1" stop-color="#ff5c35" stop-opacity=".16"/></linearGradient>
+          </defs>
+          <!-- desk -->
+          <path d="M24 184 H296" stroke="#52525b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M48 188 H272" stroke="#27272f" stroke-width="8" stroke-linecap="round"/>
+          <!-- seated Sama -->
+          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#ff5c35" opacity=".9"/>
+          <path d="M121 181 L111 205 M176 181 L189 205" stroke="#a1a1aa" stroke-width="12" stroke-linecap="round"/>
+          <g class="person-head">
+            <circle cx="139" cy="62" r="27" fill="#d6a27d"/>
+            <path d="M113 59 C111 31 139 23 157 39 C165 46 166 57 163 64 C155 51 140 48 127 52 L116 68Z" fill="#27272f"/>
+            <circle cx="148" cy="64" r="2.4" fill="#27272f"/>
+            <path d="M150 76 Q156 80 160 75" stroke="#7c3f32" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- arm reaches for the laptop and lifts it -->
+          <g class="person-arm">
+            <path d="M164 112 C183 122 190 137 191 153" stroke="#d6a27d" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <circle cx="191" cy="153" r="7" fill="#d6a27d"/>
+          </g>
+          <!-- laptop body, initially on desk, then lifted to ear -->
+          <g class="laptop-base">
+            <g class="laptop-ring">
+              <rect x="38" y="129" width="83" height="54" rx="6" fill="#27272f" stroke="#a3e635" stroke-width="2.5"/>
+              <rect x="44" y="135" width="71" height="42" rx="3" fill="url(#screenGlow)"/>
+              <path d="M29 185 H130 L122 193 H37Z" fill="#52525b" stroke="#71717a" stroke-width="1.5"/>
+              <path d="M61 155 H98 M61 163 H91" stroke="#a3e635" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            </g>
+          </g>
+          <g class="call-rings" fill="none" stroke="#ff5c35" stroke-width="3" stroke-linecap="round">
+            <path d="M24 137 Q10 155 24 174"/><path d="M15 128 Q-5 155 15 183"/>
+          </g>
+          <g class="hello-bubble">
+            <path d="M188 26 Q188 15 200 15 H274 Q286 15 286 27 V51 Q286 63 274 63 H229 L216 75 V63 H200 Q188 63 188 51Z" fill="#a3e635"/>
+            <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800">HELLO?</text>
+          </g>
         </svg>
-        <div class="call-wave">INCOMING CALL ON MACBOOK...</div>
-        <p style="color:var(--muted); font-size:14px;">POV: Sama casually answering a phone call on an entire laptop.</p>
+        <div class="call-wave">INCOMING CALL · PLEASE HOLD YOUR LAPTOP</div>
+        <p class="call-status">Ringing… reaching… picked up. “Hello?”</p>
+        <p style="color:var(--muted); font-size:14px;">POV: only Sama would answer a laptop like it’s a phone.</p>
       </div>
     </div>
   </section>
