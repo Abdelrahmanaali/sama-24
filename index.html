@@ -347,32 +347,44 @@
     @media (prefers-reduced-motion: reduce) {
       .laptop-base, .laptop-ring, .person-arm, .person-head, .hello-bubble, .call-rings { animation: none !important; }
       .laptop-base { transform: translate(85px,-88px) rotate(-16deg); }
+      .mohy-person, .money-slip, .milk-transfer, .team-person, .team-happy, .step-mark { animation:none !important; }
+      .mohy-person { transform:translateX(118px); }
+      .milk-transfer, .team-happy { opacity:1; }
+      .team-person { transform:translateY(-8px); }
     }
 
 
     .mohy-stage { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; min-height:360px; display:grid; place-items:center; overflow:hidden; }
-    .mohy-scene { position:relative; width:min(100%,470px); min-height:310px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .mohy-counter { position:relative; width:112px; height:120px; flex:0 0 112px; align-self:center; }
+    .mohy-scene { position:relative; width:min(100%,510px); min-height:320px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .mohy-counter { position:relative; width:105px; height:120px; flex:0 0 105px; align-self:center; z-index:1; }
     .counter-label { display:block; color:var(--muted); font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; text-align:center; margin-bottom:7px; }
     .counter-top { height:12px; border-radius:5px; background:#d6b58e; border:2px solid #9b7858; }
     .counter-front { height:68px; background:linear-gradient(90deg,#b98b62,#d6b18a); border:2px solid #9b7858; border-top:0; border-radius:0 0 7px 7px; }
     .counter-cash { position:absolute; top:43px; left:37px; color:#fff; font:800 19px 'JetBrains Mono',monospace; opacity:.75; }
-    .mohy-person { position:absolute; left:35%; top:42px; display:flex; flex-direction:column; align-items:center; z-index:2; animation:mohyWalk 6.4s ease-in-out infinite; }
-    .mohy-person svg { width:132px; height:164px; }
+    .mohy-person { position:absolute; left:20%; top:40px; display:flex; flex-direction:column; align-items:center; z-index:3; animation:mohyWalk 7.2s cubic-bezier(.45,0,.2,1) infinite; }
+    .mohy-person svg { width:122px; height:154px; }
     .name-tag { background:#f5f5f7; color:#17171b; border-radius:6px; padding:5px 12px; font:700 12px 'JetBrains Mono',monospace; margin-top:-4px; white-space:nowrap; }
     .mohy-subtitle { color:var(--accent-2); font:600 11px 'JetBrains Mono',monospace; margin-top:5px; }
-    .money-slip { position:absolute; left:22%; top:37%; color:#17171b; background:#f3d58b; border:1px solid #c39a49; border-radius:3px; padding:8px 10px; font:700 9px 'JetBrains Mono',monospace; transform:rotate(-8deg); animation:moneyHandoff 6.4s ease-in-out infinite; z-index:4; }
-    .milk-transfer { position:absolute; right:1%; top:42%; display:flex; gap:3px; opacity:0; animation:milkDelivery 6.4s ease-in-out infinite; }
+    .company-team { position:absolute; right:0; top:103px; width:180px; height:142px; display:flex; align-items:flex-end; justify-content:space-around; z-index:2; }
+    .team-person { transform-origin:50% 100%; animation:teamCheer 7.2s ease-in-out infinite; }
+    .team-person svg { width:52px; height:82px; overflow:visible; }
+    .team-b { animation-delay:.08s; }
+    .team-c { animation-delay:.16s; }
+    .team-happy { position:absolute; top:-27px; left:50%; transform:translateX(-50%); white-space:nowrap; font:800 9px 'JetBrains Mono',monospace; color:#5b9b72; opacity:0; animation:teamThanks 7.2s ease-in-out infinite; }
+    .money-slip { position:absolute; left:17%; top:37%; color:#17171b; background:#f3d58b; border:1px solid #c39a49; border-radius:3px; padding:8px 10px; font:700 9px 'JetBrains Mono',monospace; transform:rotate(-8deg); animation:moneyHandoff 7.2s ease-in-out infinite; z-index:4; }
+    .milk-transfer { position:absolute; right:23%; top:44%; display:flex; gap:3px; opacity:0; animation:milkDelivery 7.2s ease-in-out infinite; z-index:4; }
     .milk-bottle { font-size:27px; filter:drop-shadow(0 4px 5px #0005); }
-    .team-label { position:absolute; right:0; bottom:20px; color:var(--muted); font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
+    .team-label { position:absolute; right:18px; bottom:20px; color:var(--muted); font:9px 'JetBrains Mono',monospace; letter-spacing:.08em; }
     .step-mark { position:absolute; top:15px; color:var(--accent-2); font:700 10px 'JetBrains Mono',monospace; opacity:0; }
-    .step-one { left:38%; animation:stepOne 6.4s infinite; }
-    .step-two { right:12%; animation:stepTwo 6.4s infinite; }
-    @keyframes mohyWalk { 0%,22% { transform:translateX(0); } 30% { transform:translateX(12px) rotate(-2deg); } 37% { transform:translateX(25px) rotate(2deg); } 44%,82% { transform:translateX(50px); } 90%,100% { transform:translateX(0); } }
-    @keyframes moneyHandoff { 0%,8% { transform:translate(0,0) rotate(-8deg); opacity:1; } 22%,32% { transform:translate(70px,5px) rotate(5deg); opacity:1; } 40%,100% { transform:translate(88px,18px) rotate(8deg); opacity:0; } }
-    @keyframes milkDelivery { 0%,44% { transform:translateX(-65px); opacity:0; } 58%,82% { transform:translateX(0); opacity:1; } 92%,100% { transform:translateX(0); opacity:0; } }
-    @keyframes stepOne { 0%,23%,100% { opacity:0; } 27%,34% { opacity:1; } }
-    @keyframes stepTwo { 0%,34%,100% { opacity:0; } 38%,46% { opacity:1; } }
+    .step-one { left:31%; animation:stepOne 7.2s infinite; }
+    .step-two { right:25%; animation:stepTwo 7.2s infinite; }
+    @keyframes mohyWalk { 0%,17% { transform:translateX(0); } 24% { transform:translateX(10px) rotate(-2deg); } 31% { transform:translateX(25px) rotate(2deg); } 38% { transform:translateX(48px) rotate(-2deg); } 45%,80% { transform:translateX(118px); } 87%,100% { transform:translateX(0); } }
+    @keyframes moneyHandoff { 0%,5% { transform:translate(0,0) rotate(-8deg); opacity:1; } 16%,23% { transform:translate(65px,5px) rotate(5deg); opacity:1; } 29%,100% { transform:translate(78px,15px) rotate(8deg); opacity:0; } }
+    @keyframes milkDelivery { 0%,43% { transform:translateX(-30px); opacity:0; } 53%,78% { transform:translateX(0); opacity:1; } 88%,100% { opacity:0; } }
+    @keyframes teamCheer { 0%,46%,100% { transform:translateY(0) rotate(0); } 55%,75% { transform:translateY(-9px) rotate(-4deg); } 63% { transform:translateY(-5px) rotate(4deg); } }
+    @keyframes teamThanks { 0%,48%,100% { opacity:0; transform:translate(-50%,6px) scale(.9); } 56%,78% { opacity:1; transform:translate(-50%,0) scale(1); } }
+    @keyframes stepOne { 0%,17%,100% { opacity:0; } 20%,26% { opacity:1; } }
+    @keyframes stepTwo { 0%,29%,100% { opacity:0; } 33%,40% { opacity:1; } }
     .time-interlude { min-height:68vh; text-align:center; }
     .time-interlude-inner { width:min(100%,800px); margin:auto; }
     .time-number { font:800 clamp(3.2rem,9vw,7rem)/1 'Bricolage Grotesque',sans-serif; letter-spacing:-.06em; margin:20px 0; }
@@ -610,6 +622,12 @@
           <div class="counter-front"></div>
           <span class="counter-cash">EGP</span>
         </div>
+        <div class="company-team" aria-label="Happy company teammates receiving milk">
+          <div class="team-person team-a"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M12 97 Q13 52 35 51 Q58 53 59 97Z" fill="#8c9bd8"/><circle cx="35" cy="31" r="19" fill="#c98f70"/><path d="M16 28 Q18 6 39 10 Q54 12 55 31 Q42 20 25 23Z" fill="#342a2a"/><path d="M27 37 Q35 44 43 37" fill="none" stroke="#713f36" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="30" r="2" fill="#27232a"/><circle cx="42" cy="30" r="2" fill="#27232a"/></svg></div>
+          <div class="team-person team-b"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M10 97 Q12 52 35 51 Q59 53 60 97Z" fill="#d6a36e"/><circle cx="35" cy="31" r="19" fill="#e0b18e"/><path d="M16 30 Q14 8 36 9 Q57 10 55 31 L50 20 Q34 15 20 25Z" fill="#4b3530"/><path d="M25 38 Q35 48 45 38" fill="none" stroke="#9b5949" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="30" r="2" fill="#27232a"/><circle cx="42" cy="30" r="2" fill="#27232a"/></svg></div>
+          <div class="team-person team-c"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M10 97 Q12 52 35 51 Q59 53 60 97Z" fill="#7db5a1"/><circle cx="35" cy="31" r="19" fill="#b97e60"/><path d="M15 28 Q17 7 37 9 Q56 12 55 30 Q43 17 25 23Z" fill="#24232a"/><path d="M25 38 Q35 48 45 38" fill="none" stroke="#7a4038" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="30" r="2" fill="#27232a"/><circle cx="42" cy="30" r="2" fill="#27232a"/></svg></div>
+          <span class="team-happy">THANK YOU, MOHY!</span>
+        </div>
         <div class="mohy-person">
           <svg viewBox="0 0 150 180" role="img" aria-label="Mohamed Mohy with a beard, wearing a white shirt">
             <path d="M43 39 Q38 5 76 7 Q111 8 108 47 L103 88 L48 88Z" fill="#24232a"/>
@@ -648,15 +666,18 @@
           <!-- desk -->
           <path d="M24 184 H296" stroke="#52525b" stroke-width="5" stroke-linecap="round"/>
           <path d="M48 188 H272" stroke="#27272f" stroke-width="8" stroke-linecap="round"/>
-          <!-- seated Sama -->
-          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#f3c6d8" opacity=".98"/>
+          <!-- Sama in a soft baby-pink knit pullover -->
+          <path d="M105 181 C105 145 111 116 128 103 Q140 94 154 101 Q181 112 184 181Z" fill="#f4bfd3" stroke="#e9a8c1" stroke-width="2"/>
+          <path d="M124 110 Q139 124 163 109 M139 108 V178" fill="none" stroke="#ffe5ee" stroke-width="2" opacity=".9"/>
           <path d="M121 181 L111 205 M176 181 L189 205" stroke="#d6a27d" stroke-width="12" stroke-linecap="round"/>
           <g class="person-head">
-            <path d="M108 67 Q99 20 139 18 Q180 20 171 75 L166 116 Q159 91 153 73 L119 73 Q116 98 105 111Z" fill="#27272f"/>
+            <path d="M105 70 Q96 18 139 16 Q184 19 174 78 L168 119 Q160 91 156 72 L118 72 Q114 101 101 115Z" fill="#24212a"/>
+            <path d="M108 49 Q107 22 139 20 Q169 20 171 51 Q158 38 145 38 Q124 35 108 49Z" fill="#302a33"/>
             <circle cx="139" cy="62" r="25" fill="#d6a27d"/>
-            <path d="M111 53 Q116 24 143 29 Q165 31 168 56 Q149 44 127 48Z" fill="#27272f"/>
-            <circle cx="148" cy="64" r="2.4" fill="#27272f"/>
-            <path d="M150 76 Q156 80 160 75" stroke="#7c3f32" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M115 53 Q119 29 143 31 Q161 32 165 54 Q148 44 128 48Z" fill="#302a33"/>
+            <path d="M130 64 Q133 62 136 64 M148 64 Q151 62 154 64" stroke="#27232a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M146 78 Q153 83 160 76" stroke="#9b5949" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="164" cy="72" r="3" fill="#d6a27d"/>
           </g>
           <!-- arm reaches for the laptop and lifts it -->
           <g class="person-arm">
@@ -679,8 +700,8 @@
             <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800">ALO, ALO?</text>
           </g>
         </svg>
-        <div class="call-wave">INCOMING CALL · PLEASE HOLD YOUR LAPTOP</div>
-        <p class="call-status">Ringing… reaching… picked up. “Alo, alo?”</p>
+        <div class="call-wave">INCOMING CALL · SAMA, PICK UP!</div>
+        <p class="call-status">A little ring, a quick pickup, and the iconic “Alo, alo?”</p>
         <p style="color:var(--muted); font-size:14px;">POV: only Sama would answer a laptop like it’s a phone.</p>
       </div>
     </div>
