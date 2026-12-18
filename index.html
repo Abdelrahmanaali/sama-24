@@ -328,8 +328,8 @@
     @keyframes ringWaves { 0%, 2%, 18%, 100% { opacity: 0; } 5%, 13% { opacity: 1; } }
     @keyframes laptopPickup {
       0%, 19% { transform: translate(0,0) rotate(0); }
-      30%, 38% { transform: translate(-20px,-44px) rotate(-16deg); }
-      48%, 72% { transform: translate(-20px,-44px) rotate(-16deg); }
+      30%, 38% { transform: translate(85px,-88px) rotate(-16deg); }
+      48%, 72% { transform: translate(85px,-88px) rotate(-16deg); }
       82%, 100% { transform: translate(0,0) rotate(0); }
     }
     @keyframes personPickup {
@@ -346,7 +346,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .laptop-base, .laptop-ring, .person-arm, .person-head, .hello-bubble, .call-rings { animation: none !important; }
-      .laptop-base { transform: translate(-20px,-44px) rotate(-16deg); }
+      .laptop-base { transform: translate(85px,-88px) rotate(-16deg); }
     }
 
 
@@ -653,7 +653,7 @@
           </g>
           <g class="hello-bubble">
             <path d="M188 26 Q188 15 200 15 H274 Q286 15 286 27 V51 Q286 63 274 63 H229 L216 75 V63 H200 Q188 63 188 51Z" fill="#a3e635"/>
-            <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800">ALO?</text>
+            <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800">ALO, ALO?</text>
           </g>
         </svg>
         <div class="call-wave">INCOMING CALL · PLEASE HOLD YOUR LAPTOP</div>
