@@ -349,6 +349,29 @@
       .laptop-base { transform: translate(-20px,-44px) rotate(-16deg); }
     }
 
+
+    .mohy-stage { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; min-height:360px; display:grid; place-items:center; overflow:hidden; }
+    .mohy-scene { position:relative; width:min(100%,430px); min-height:300px; display:flex; align-items:center; justify-content:space-around; gap:12px; }
+    .mohy-person { display:flex; flex-direction:column; align-items:center; z-index:2; }
+    .mohy-person svg { width:150px; height:180px; }
+    .name-tag { background:#f5f5f7; color:#17171b; border-radius:6px; padding:5px 12px; font:700 12px 'JetBrains Mono',monospace; margin-top:-4px; }
+    .mohy-subtitle { color:var(--accent-2); font:600 11px 'JetBrains Mono',monospace; margin-top:5px; }
+    .money-slip { position:absolute; left:24%; top:36%; color:#f5f5f7; background:#e4002b; padding:8px 10px; font:700 10px 'JetBrains Mono',monospace; transform:rotate(-8deg); animation:deduction 3.6s ease-in-out infinite; }
+    .milk-transfer { position:absolute; right:5%; top:39%; display:flex; gap:4px; animation:milkArrives 3.6s ease-in-out infinite; }
+    .milk-bottle { font-size:28px; filter:drop-shadow(0 4px 5px #0005); }
+    .team-label { position:absolute; right:0; bottom:24px; color:var(--muted); font:10px 'JetBrains Mono',monospace; letter-spacing:.1em; }
+    @keyframes deduction { 0%,15% { transform:translate(0,0) rotate(-8deg); opacity:1; } 45%,100% { transform:translate(80px,15px) rotate(8deg); opacity:.2; } }
+    @keyframes milkArrives { 0%,40% { transform:translateX(-55px); opacity:0; } 62%,100% { transform:translateX(0); opacity:1; } }
+    .time-interlude { min-height:68vh; text-align:center; }
+    .time-interlude-inner { width:min(100%,800px); margin:auto; }
+    .time-number { font:800 clamp(3.2rem,9vw,7rem)/1 'Bricolage Grotesque',sans-serif; letter-spacing:-.06em; margin:20px 0; }
+    .time-number span { color:var(--accent); }
+    .time-interlude p { color:var(--muted); font-size:1.1rem; max-width:620px; margin:0 auto; }
+    .scroll-cue { margin-top:50px; color:var(--accent-2); font:600 11px 'JetBrains Mono',monospace; letter-spacing:.16em; display:flex; justify-content:center; gap:14px; align-items:center; }
+    .scroll-cue span { display:inline-block; animation:scrollNudge 1.2s ease-in-out infinite; }
+    .scroll-cue span:last-child { animation-delay:.18s; }
+    @keyframes scrollNudge { 0%,100% { transform:translateY(-4px); opacity:.45; } 50% { transform:translateY(5px); opacity:1; } }
+
     /* Zamalek Section */
     .zamalek-band {
       background: linear-gradient(135deg, rgba(163,230,53,0.08), rgba(22,22,26,0.9));
@@ -457,12 +480,14 @@
     <span id="chapterCounter" style="color:var(--muted);">01 / 09</span>
   </nav>
 
-  <!-- Subtle Semi-Transparent Military-Phase Support Hints -->
+  <!-- Subtle chapter-related background motifs -->
   <div class="bg-hints" aria-hidden="true">
-    <svg style="top:12%; left:6%; width:90px;" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
-    <svg style="top:38%; right:8%; width:76px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-    <svg style="top:64%; left:10%; width:84px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-    <svg style="top:84%; right:12%; width:72px;" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><circle cx="12" cy="11" r="2"/></svg>
+    <svg style="top:12%; left:6%; width:74px;" viewBox="0 0 24 24"><path d="M7 3h10v18H7z M9 7h6 M9 11h6 M9 15h4"/><path d="M5 6H3v14h10"/></svg>
+    <svg style="top:35%; right:8%; width:82px;" viewBox="0 0 24 24"><path d="M4 4l6 2 4-2 6 2v14l-6-2-4 2-6-2z M10 6v14 M14 4v14"/><path d="M3 3l18 18"/></svg>
+    <svg style="top:58%; left:9%; width:86px;" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h5"/><path d="M3 6h2 M19 6h2"/></svg>
+    <svg style="top:76%; right:11%; width:82px;" viewBox="0 0 24 24"><path d="M9 2h6v3l2 2v14H7V7l2-2z M9 5h6 M9 11h6 M9 15h6"/></svg>
+    <svg style="top:88%; left:14%; width:88px;" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+    <svg style="top:22%; right:24%; width:70px;" viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg>
   </div>
 
   <!-- Zamalek Side-Road Scroll Bicycle -->
@@ -552,37 +577,44 @@
 
   <!-- 05 / SOCFO -->
   <section data-chapter="05 / 09">
-    <div class="split reverse">
-      <div class="text-card reveal-right">
-        <span class="kicker">Chapter 04 &bull; Career Start</span>
-        <h2>SOCFO Days</h2>
-        <p>Where you kicked off your real career as a UI/UX designer. Celebrating your birthday there with the team was such a good memory—seeing you step into the work world and actually own it.</p>
-      </div>
-      <div class="media-card reveal-left">
-        <img src="assets/Graduation and discussion day.jpg" alt="Sama and friend">
-        <div class="media-caption"><span>FIG 04. SOCFO</span><span>LEVEL UP</span></div>
+    <div class="text-card reveal-left">
+      <span class="kicker">Chapter 04 &bull; Career Start</span>
+      <h2>SOCFO Days</h2>
+      <p>This was the starting point of your journey, and you were lucky to have the chance to start your career early. You took that opportunity, learned fast, and started building your own path.</p>
+      <p>And despite your deductions — apparently the management had to make sure your team could afford milk. So here is the official SOCFO economy: one deduction from Mohy, several milk bottles for the team.</p>
+    </div>
+    <div class="mohy-stage reveal-right" aria-label="Mohamed Mohy takes a deduction and gives milk bottles to the team">
+      <div class="mohy-scene">
+        <div class="mohy-person">
+          <svg viewBox="0 0 150 180" role="img" aria-label="Mohy holding a deduction slip">
+            <circle cx="75" cy="38" r="25" fill="#bd8968"/>
+            <path d="M50 36 Q53 5 81 12 Q105 16 101 43 Q91 25 67 29Z" fill="#25232a"/>
+            <path d="M42 166 Q39 83 75 78 Q111 83 108 166Z" fill="#ff5c35"/>
+            <path d="M52 103 L20 128 L9 113 M99 103 L126 126" fill="none" stroke="#bd8968" stroke-width="12" stroke-linecap="round"/>
+            <rect x="2" y="99" width="38" height="27" rx="3" fill="#f5f5f7" stroke="#27272f" stroke-width="2"/>
+            <path d="M9 107 H31 M9 114 H26" stroke="#e4002b" stroke-width="2"/>
+          </svg>
+          <span class="name-tag">Mohamed Mohy</span>
+          <span class="mohy-subtitle">2ader w y3mlha</span>
+        </div>
+        <div class="money-slip">DEDUCTION</div>
+        <div class="milk-transfer"><span class="milk-bottle">🥛</span><span class="milk-bottle">🥛</span><span class="milk-bottle">🥛</span></div>
+        <div class="team-label">TEAM MILK FUND</div>
       </div>
     </div>
   </section>
 
-  <!-- 06 / 34ML + SHROUK + LAPTOP CALL -->
+  <!-- 06 / 34ML + THE LAPTOP CALL -->
   <section data-chapter="06 / 09">
-    <div class="split">
-      <div class="text-card reveal-left">
-        <span class="kicker">Chapter 05 &bull; The 34ml Era</span>
-        <h2>34ml &amp; Pure Comedy</h2>
-        <p>Moving on to 34ml—surviving tough management moments with pure patience and still finding a way to laugh about it afterward.</p>
-        <p>Plus the iconic hangout with Shrouk (staying super fit at BeFit while we just laughed non-stop) where you literally held your laptop up to your ear like a phone call.</p>
-      </div>
-      <div class="media-card reveal-right">
-        <img src="assets/recently the funny day with shrouk 2.jpg" alt="Funny day with Shrouk">
-        <div class="media-caption"><span>FIG 05. SHROUK &amp; SAMA</span><span>34ML ERA</span></div>
-      </div>
+    <div class="text-card reveal-left">
+      <span class="kicker">Chapter 05 &bull; The 34ml Era</span>
+      <h2>34ml &amp; The Important Call</h2>
+      <p>A chapter full of work, unexpected moments, and the kind of everyday comedy that only makes sense to us.</p>
+      <p>And of course, the legendary moment when you picked up your laptop like it was ringing and answered it. Some calls simply cannot be ignored.</p>
     </div>
-
     <div class="laptop-stage reveal">
       <div class="laptop-actor">
-        <svg class="laptop-svg" viewBox="0 0 320 220" role="img" aria-label="Animated scene: a person hears a laptop ringing, picks it up, and answers hello">
+        <svg class="laptop-svg" viewBox="0 0 320 220" role="img" aria-label="Animated scene: a woman hears a laptop ringing, picks it up, and answers alo">
           <defs>
             <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a3e635" stop-opacity=".32"/><stop offset="1" stop-color="#ff5c35" stop-opacity=".16"/></linearGradient>
           </defs>
@@ -590,11 +622,12 @@
           <path d="M24 184 H296" stroke="#52525b" stroke-width="5" stroke-linecap="round"/>
           <path d="M48 188 H272" stroke="#27272f" stroke-width="8" stroke-linecap="round"/>
           <!-- seated Sama -->
-          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#ff5c35" opacity=".9"/>
+          <path d="M112 181 C108 153 111 123 126 105 C138 91 160 94 173 108 C184 122 187 151 187 181" fill="#a78bfa" opacity=".95"/>
           <path d="M121 181 L111 205 M176 181 L189 205" stroke="#a1a1aa" stroke-width="12" stroke-linecap="round"/>
           <g class="person-head">
-            <circle cx="139" cy="62" r="27" fill="#d6a27d"/>
-            <path d="M113 59 C111 31 139 23 157 39 C165 46 166 57 163 64 C155 51 140 48 127 52 L116 68Z" fill="#27272f"/>
+            <path d="M112 65 Q105 25 139 24 Q174 25 168 72 L164 107 Q157 91 153 75 L119 75 Q117 93 109 104Z" fill="#27272f"/>
+            <circle cx="139" cy="62" r="25" fill="#d6a27d"/>
+            <path d="M114 55 Q117 28 143 32 Q160 34 164 55 Q148 45 128 50Z" fill="#27272f"/>
             <circle cx="148" cy="64" r="2.4" fill="#27272f"/>
             <path d="M150 76 Q156 80 160 75" stroke="#7c3f32" stroke-width="2" fill="none" stroke-linecap="round"/>
           </g>
@@ -617,13 +650,22 @@
           </g>
           <g class="hello-bubble">
             <path d="M188 26 Q188 15 200 15 H274 Q286 15 286 27 V51 Q286 63 274 63 H229 L216 75 V63 H200 Q188 63 188 51Z" fill="#a3e635"/>
-            <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800">HELLO?</text>
+            <text x="237" y="46" fill="#111115" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800">ALO?</text>
           </g>
         </svg>
         <div class="call-wave">INCOMING CALL · PLEASE HOLD YOUR LAPTOP</div>
-        <p class="call-status">Ringing… reaching… picked up. “Hello?”</p>
+        <p class="call-status">Ringing… reaching… picked up. “Alo, alo?”</p>
         <p style="color:var(--muted); font-size:14px;">POV: only Sama would answer a laptop like it’s a phone.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="time-interlude" aria-label="Almost two years later">
+    <div class="time-interlude-inner reveal">
+      <span class="kicker">A little time passed</span>
+      <div class="time-number">Almost <span>2</span> years.</div>
+      <p>Two years of getting ready for the next chapter, handling tasks in Maadi, and finding our way through everything that came next.</p>
+      <div class="scroll-cue">KEEP SCROLLING <span>↓</span> <span>↓</span></div>
     </div>
   </section>
 
@@ -632,8 +674,9 @@
     <div class="split reverse">
       <div class="text-card reveal-right">
         <span class="kicker">Chapter 06 &bull; Interview Prep</span>
-        <h2>Maadi Work Session</h2>
-        <p>That day in Maadi working on your task before the interview. Coffee, laptops, and helping you get ready for the next big step—always rooting for you behind the scenes.</p>
+        <h2>Maadi: The Open Conversation</h2>
+        <p>After almost two years of preparing for the Cacola chapter and handling the task in Maadi, that day became a turning point for our friendship. It was the first time we really had an open discussion, without holding back or keeping things on the surface.</p>
+        <p>We went there to work on the task, but I left with something much more meaningful: a friendship that felt more honest and closer than before.</p>
       </div>
       <div class="media-card reveal-left">
         <img src="assets/maadi day.jpeg" alt="Maadi prep day">
@@ -648,8 +691,9 @@
       <div class="split">
         <div class="text-card">
           <span class="kicker">Chapter 07 &bull; Celebrating</span>
-          <h2>Zamalek Rides</h2>
-          <p>One of those easy, bright days celebrating in Zamalek—bicycles rolling past, good weather, and just taking a break to enjoy how far everything has come.</p>
+          <h2>The Unforgettable Night</h2>
+          <p>After celebrating the task delivery, we went to Zamalek. A bicycle ride, a late-night walk, and a night that no one knows about — or maybe the night that no one is supposed to know about.</p>
+          <p>Either way, I will always call it <strong>“The Unforgettable Night.”</strong></p>
         </div>
         <div class="media-card">
           <img src="assets/last chris 2.jpeg" alt="Zamalek and winter hangout">
