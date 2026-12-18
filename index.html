@@ -491,6 +491,10 @@
     <svg style="top:46%; left:42%; width:76px;" viewBox="0 0 24 24"><path d="M9 2h6v3l2 2v14H7V7l2-2z M9 5h6 M9 11h6 M9 15h6"/></svg>
     <svg style="top:70%; left:48%; width:72px;" viewBox="0 0 24 24"><path d="M8 3h8v3l2 2v13H6V8l2-2z M8 6h8 M9 12h6 M9 16h6"/></svg>
     <svg style="top:92%; right:30%; width:78px;" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2"/><path d="M2 21l3-2 3 2 3-2 3 2 3-2 3 2"/></svg>
+    <svg style="top:48%;left:27%;width:68px;stroke:#f5f5f7;opacity:.07" viewBox="0 0 24 24"><path d="M8 3h8v3l2 3v12H6V9l2-3z"/><path d="M8 6h8M6 13h12"/></svg>
+    <svg style="top:63%;right:30%;width:76px;stroke:#ff5c35;opacity:.07" viewBox="0 0 24 24"><path d="M6 3v8h12V3M6 11l-2 10m14-10 2 10M4 17h16"/></svg>
+    <svg style="top:81%;left:42%;width:64px;stroke:#a3e635;opacity:.07" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>
+    <svg style="top:94%;right:17%;width:70px;stroke:#ffb3bd;opacity:.08" viewBox="0 0 24 24"><path d="M8 2h8v3l2 3v12l-2 2H8l-2-2V8l2-3z"/><path d="M8 5h8M7 12h10"/></svg>
   </div>
 
   <!-- Zamalek Side-Road Scroll Bicycle -->
@@ -582,9 +586,9 @@
   <section data-chapter="05 / 09">
     <div class="text-card reveal-left">
       <span class="kicker">Chapter 04 &bull; Career Start</span>
-      <h2>SOCFO Days</h2>
-      <p>This was the starting point of your journey, and you were lucky to have the chance to start your career early. You took that opportunity, learned fast, and started building your own path.</p>
-      <p>And despite your deductions — apparently the management had to make sure your team could afford milk. So here is the official SOCFO economy: one deduction from Mohy, several milk bottles for the team.</p>
+      <h2>SOCFO — The Starting Point</h2>
+      <p>This was the starting point of your journey, and you were lucky to have the chance to start your career early. You got to learn, grow, and find your feet while building your career sooner than most.</p>
+      <p>And despite your deductions — apparently management had to make sure your team could afford milk. One deduction from Mohamed Mohy, several milk bottles for everybody. A fair trade, apparently.</p>
     </div>
     <div class="mohy-stage reveal-right" aria-label="Mohamed Mohy takes a deduction and gives milk bottles to the team">
       <div class="mohy-scene">
@@ -611,9 +615,9 @@
   <section data-chapter="06 / 09">
     <div class="text-card reveal-left">
       <span class="kicker">Chapter 05 &bull; The 34ml Era</span>
-      <h2>34ml &amp; The Important Call</h2>
+      <h2>34ml &amp; The Laptop Call</h2>
       <p>A chapter full of work, unexpected moments, and the kind of everyday comedy that only makes sense to us.</p>
-      <p>And of course, the legendary moment when you picked up your laptop like it was ringing and answered it. Some calls simply cannot be ignored.</p>
+      <p>And of course, the legendary moment when you picked up your laptop, held it next to your ear, and answered: “Alo, alo?” Some calls simply cannot be ignored.</p>
     </div>
     <div class="laptop-stage reveal">
       <div class="laptop-actor">
@@ -733,7 +737,8 @@
       <div class="letter-box" id="letterBox">
         <p>Happy 24th birthday, Sama.</p>
         <p>I just wanted to tell you honestly how proud I am of you. Seeing you grow from our BIS days and SCCI events, designing FIXR together, starting out at SOCFO, dealing with everything at 34ml, putting in the work in Maadi, and now landing at Cacola—you earned every single step of it.</p>
-        <p>To more life together, more memories, more success in your life, and to staying friends for as long as life lets us. I will always be cheering for you.</p>
+        <p>I am genuinely glad to have someone like you in my life. I hope this new year brings you everything you have been working for and more. You are always the best anyone could ask for, and I wish you nothing but happiness, growth, and success in every step ahead.</p>
+        <p>To more life together, more memories, more laughs, and more success in your life. I hope we keep showing up for each other for a very, very long time.</p>
       </div>
     </div>
   </section>
@@ -763,6 +768,27 @@
         }
       });
     });
+
+    // Animate the birthday stat cards from zero to their target values.
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        const start = performance.now();
+        const duration = 1500;
+        function updateCount(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(updateCount);
+        }
+        requestAnimationFrame(updateCount);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.65 });
+    document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
 
     // Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
