@@ -488,6 +488,9 @@
     <svg style="top:76%; right:11%; width:82px;" viewBox="0 0 24 24"><path d="M9 2h6v3l2 2v14H7V7l2-2z M9 5h6 M9 11h6 M9 15h6"/></svg>
     <svg style="top:88%; left:14%; width:88px;" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
     <svg style="top:22%; right:24%; width:70px;" viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg>
+    <svg style="top:46%; left:42%; width:76px;" viewBox="0 0 24 24"><path d="M9 2h6v3l2 2v14H7V7l2-2z M9 5h6 M9 11h6 M9 15h6"/></svg>
+    <svg style="top:70%; left:48%; width:72px;" viewBox="0 0 24 24"><path d="M8 3h8v3l2 2v13H6V8l2-2z M8 6h8 M9 12h6 M9 16h6"/></svg>
+    <svg style="top:92%; right:30%; width:78px;" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2"/><path d="M2 21l3-2 3 2 3-2 3 2 3-2 3 2"/></svg>
   </div>
 
   <!-- Zamalek Side-Road Scroll Bicycle -->
@@ -771,6 +774,27 @@
     }, { threshold: 0.16 });
 
     document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    // Count the hero cards up to their target values when they enter view.
+    const countObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count || 0);
+        const suffix = el.dataset.suffix || '';
+        const start = performance.now();
+        const duration = 1500;
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(target * eased).toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
 
     // Finale Confetti & Letter Reveal
     const revealBtn = document.getElementById('revealBtn');
