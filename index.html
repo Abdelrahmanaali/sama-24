@@ -268,6 +268,21 @@
       justify-content: space-between;
     }
 
+    /* Random memory gallery */
+    .random-gallery { min-height: auto; padding-top: 110px; padding-bottom: 110px; }
+    .random-gallery-heading { margin-bottom: 30px; }
+    .random-gallery-heading h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin-bottom: 12px; }
+    .random-gallery-heading p { color: var(--muted); max-width: 620px; }
+    .random-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .random-grid .media-card img { height: min(42vw, 390px); }
+    .random-grid .media-card:nth-child(2) { transform:translateY(28px); }
+    .random-grid .media-card:nth-child(3) { transform:translateY(-12px); }
+    @media (max-width:700px) {
+      .random-grid { grid-template-columns:1fr; }
+      .random-grid .media-card img { height:300px; }
+      .random-grid .media-card:nth-child(2), .random-grid .media-card:nth-child(3) { transform:none; }
+    }
+
     /* Bento Specs */
     .bento {
       display: grid;
@@ -752,16 +767,39 @@
 
   <!-- 09 / CACOLA -->
   <section class="cacola-section" data-chapter="09 / 09">
-    <div class="cacola-inner split">
-      <div class="text-card reveal-left">
+    <div class="cacola-inner">
+      <div class="text-card reveal">
         <span class="kicker">Chapter 08 &bull; The Big Move</span>
         <h2>Welcome to Cacola.</h2>
         <p>Coca-Cola—or as we'll always call it, Cacola. Watching you move up to a huge new chapter and earn every bit of it has been genuinely awesome to witness.</p>
         <p>You keep leveling up and I couldn't be happier for you.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- RANDOM PHOTO ARCHIVE -->
+  <section class="random-gallery">
+    <div class="random-gallery-heading reveal">
+      <span class="kicker">The unplanned moments</span>
+      <h2>The Random Archive.</h2>
+      <p>Some of the best memories were never part of the plan. Just random days, familiar faces, and moments worth keeping.</p>
+    </div>
+    <div class="random-grid">
+      <div class="media-card reveal-left">
+        <img src="assets/random-1.jpeg" alt="Random memory one">
+        <div class="media-caption"><span>RANDOM 01</span><span>FROM THE ARCHIVE</span></div>
+      </div>
       <div class="media-card reveal-right">
-        <img src="assets/Last chrestimas.jpeg" alt="Cacola chapter celebration">
-        <div class="media-caption"><span>FIG 08. CACOLA</span><span>NEXT CHAPTER</span></div>
+        <img src="assets/random-2.jpeg" alt="Random memory two">
+        <div class="media-caption"><span>RANDOM 02</span><span>NO PLAN, JUST A MEMORY</span></div>
+      </div>
+      <div class="media-card reveal-left">
+        <img src="assets/random-3.jpeg" alt="Random memory three">
+        <div class="media-caption"><span>RANDOM 03</span><span>ONE FOR THE CAMERA</span></div>
+      </div>
+      <div class="media-card reveal-right">
+        <img src="assets/random-4.jpeg" alt="Random memory four">
+        <div class="media-caption"><span>RANDOM 04</span><span>THE LITTLE MOMENTS</span></div>
       </div>
     </div>
   </section>
