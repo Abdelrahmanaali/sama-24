@@ -548,6 +548,23 @@
     .cacola-inner {
       max-width: 1080px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .cacola-section .media-card {
+      padding: 14px;
+      transform: rotate(1deg);
+      box-shadow: 0 24px 60px rgba(60,0,0,.22);
+    }
+    .cacola-section .media-card img {
+      height: 420px;
+      object-position: center;
+    }
+    @media (max-width: 760px) {
+      .cacola-inner { grid-template-columns: 1fr; gap: 28px; }
+      .cacola-section .media-card img { height: 320px; }
     }
     .cacola-section .kicker { color: #ffe4e6; }
     .cacola-section .text-card p { color: rgba(255,255,255,0.88); }
@@ -905,11 +922,15 @@
   <!-- 09 / CACOLA -->
   <section class="cacola-section" data-chapter="09 / 09">
     <div class="cacola-inner">
-      <div class="text-card reveal">
+      <div class="text-card reveal-left">
         <span class="kicker">Chapter 08 &bull; The Big Move</span>
         <h2>Welcome to Cacola.</h2>
         <p>Coca-Cola—or as we'll always call it, Cacola. Watching you move up to a huge new chapter and earn every bit of it has been genuinely awesome to witness.</p>
         <p>You keep leveling up and I couldn't be happier for you.</p>
+      </div>
+      <div class="media-card reveal-right">
+        <img src="assets/Cocacola.jpg" alt="Coca-Cola memory from the Cacola chapter">
+        <div class="media-caption"><span>FIG 08. CACOLA</span><span>THE BIG MOVE</span></div>
       </div>
     </div>
   </section>
