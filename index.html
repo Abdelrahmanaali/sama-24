@@ -147,6 +147,10 @@
     }
     .ready-word:nth-child(2) { animation-delay: .16s; color: var(--accent); }
     .ready-word:nth-child(3) { animation-delay: .32s; color: var(--accent-2); }
+    .ready-word:not(:last-child)::after {
+      content: "|"; display: inline-block; margin-left: .22em; color: rgba(245,245,247,.42);
+      font-size: .62em; font-weight: 600; vertical-align: .12em; letter-spacing: 0;
+    }
     .intro-divider { height: 1px; width: min(620px,80%); margin: 34px auto 0; background: linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); transform: scaleX(0); transform-origin: center; animation: dividerIn .8s .5s ease forwards; }
     .intro-button {
       margin-top: 42px; padding: 17px 42px; border: 0; border-radius: 3px; cursor: pointer;
