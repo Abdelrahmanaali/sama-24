@@ -173,6 +173,24 @@
     .excited-title { font: 800 clamp(4rem,15vw,13rem)/.82 'Bricolage Grotesque',sans-serif; letter-spacing: -.09em; text-transform: uppercase; }
     .excited-title span { display: block; color: var(--accent); }
     .excited-subtitle { margin-top: 30px; color: var(--accent-2); font: 600 12px 'JetBrains Mono',monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .excited-button { margin-top: 42px; opacity: 0; animation: buttonPop .55s .45s cubic-bezier(.16,1.2,.3,1) forwards; }
+    .intro-experience.launching { animation: travelWarp 2s cubic-bezier(.7,0,.95,.35) forwards; pointer-events:none; }
+    .intro-experience.launching::before { animation: travelRing 1.1s ease-in forwards; }
+    .intro-experience.launching .intro-screen-next { animation: travelContent 2s cubic-bezier(.7,0,.95,.35) forwards; }
+    .intro-experience.launching .excited-button { transform:scale(.9); }
+    @keyframes buttonPop { from { opacity:0; transform:translateY(28px) scale(.75); } 70% { opacity:1; transform:translateY(-4px) scale(1.06); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes travelWarp {
+      0% { opacity:1; transform:scale(1); filter:blur(0); }
+      38% { opacity:1; transform:scale(1.08); filter:blur(1px); }
+      78% { opacity:.95; transform:scale(1.8); filter:blur(8px); }
+      100% { opacity:0; transform:scale(3.4); filter:blur(22px); visibility:hidden; }
+    }
+    @keyframes travelContent {
+      0% { opacity:1; transform:scale(1) translateY(0); filter:blur(0); }
+      35% { transform:scale(1.08) translateY(-8px); }
+      100% { opacity:0; transform:scale(2.5) translateY(-16vh); filter:blur(18px); }
+    }
+    @keyframes travelRing { to { transform:scale(2.8) rotate(160deg); opacity:0; } }
     .intro-experience.leaving { animation: introLeave .8s ease forwards; pointer-events: none; }
     body.intro-revealed .hero { visibility: visible; }
     @keyframes readyImpact {
@@ -195,7 +213,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .intro-experience::before, .intro-experience::after, .ready-word, .intro-divider,
-      .intro-experience.is-excited .intro-screen-next, .excited-title, .excited-subtitle { animation: none !important; opacity: 1; transform: none; filter: none; }
+      .intro-experience.is-excited .intro-screen-next, .excited-title, .excited-subtitle, .excited-button { animation: none !important; opacity: 1; transform: none; filter: none; }
+      .intro-experience.launching, .intro-experience.launching .intro-screen-next { animation: none !important; opacity: 0; }
     }
 
     /* Main Container */
@@ -622,6 +641,7 @@
       <p class="intro-eyebrow">Okay, here we go</p>
       <h1 class="excited-title">EXCITED?<span>YESSS!</span></h1>
       <p class="excited-subtitle">THE STORY STARTS NOW</p>
+      <button class="intro-button excited-button" id="excitedButton" type="button">YESSSS</button>
     </div>
   </div>
 
@@ -965,14 +985,20 @@
     document.body.classList.add('intro-locked');
     const introExperience = document.getElementById('introExperience');
     const readyButton = document.getElementById('readyButton');
+    const excitedButton = document.getElementById('excitedButton');
     readyButton.addEventListener('click', () => {
       introExperience.classList.add('is-excited');
+    });
+    excitedButton.addEventListener('click', () => {
+      if (introExperience.classList.contains('launching')) return;
+      introExperience.classList.add('launching');
+      excitedButton.disabled = true;
+      excitedButton.textContent = 'LET’S GO!';
       window.setTimeout(() => {
-        introExperience.classList.add('leaving');
         document.body.classList.remove('intro-locked');
         document.body.classList.add('intro-revealed');
-        window.setTimeout(() => introExperience.remove(), 850);
-      }, 1750);
+        introExperience.remove();
+      }, 2000);
     });
 
     // Scroll Progress & Zamalek Bicycle Track
