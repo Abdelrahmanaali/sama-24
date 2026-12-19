@@ -268,19 +268,44 @@
       justify-content: space-between;
     }
 
-    /* Random memory gallery */
-    .random-gallery { min-height: auto; padding-top: 110px; padding-bottom: 110px; }
-    .random-gallery-heading { margin-bottom: 30px; }
-    .random-gallery-heading h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin-bottom: 12px; }
-    .random-gallery-heading p { color: var(--muted); max-width: 620px; }
-    .random-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-    .random-grid .media-card img { height: min(42vw, 390px); }
-    .random-grid .media-card:nth-child(2) { transform:translateY(28px); }
-    .random-grid .media-card:nth-child(3) { transform:translateY(-12px); }
-    @media (max-width:700px) {
+    /* Random memory gallery — an intentionally mixed photo + video scrapbook */
+    .random-gallery { min-height:auto; padding-top:120px; padding-bottom:130px; }
+    .random-gallery-heading { margin-bottom:38px; max-width:760px; }
+    .random-gallery-heading h2 { font-size:clamp(2.4rem,5vw,4.4rem); margin-bottom:12px; }
+    .random-gallery-heading p { color:var(--muted); max-width:620px; }
+    .random-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px; align-items:start; }
+    .random-item { min-width:0; position:relative; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:12px; box-shadow:0 18px 45px rgba(0,0,0,.2); transition:transform .35s ease,border-color .35s ease; }
+    .random-item:hover { transform:translateY(-7px) rotate(0deg); border-color:rgba(255,255,255,.28); }
+    .random-item img,.random-item video { display:block; width:100%; border-radius:14px; background:#08080a; object-fit:cover; }
+    .random-item .media-caption { padding:13px 5px 3px; }
+    .random-feature { grid-column:span 7; transform:rotate(-1deg); }
+    .random-feature img { height:360px; }
+    .random-video-tall { grid-column:span 5; margin-top:42px; background:#111116; }
+    .random-video-tall video { height:310px; object-fit:contain; }
+    .random-polaroid { grid-column:span 4; padding:12px 12px 18px; background:#f2eee7; border:0; border-radius:5px; transform:rotate(2deg); }
+    .random-polaroid img { height:280px; border-radius:2px; }
+    .random-polaroid .media-caption { color:#55504a; font-family:'JetBrains Mono',monospace; }
+    .random-film { grid-column:span 8; margin-top:34px; padding:10px; background:linear-gradient(145deg,#292930,#111116); }
+    .random-film video { height:340px; object-fit:contain; }
+    .random-snapshot { grid-column:span 5; margin-top:18px; transform:rotate(-1.5deg); }
+    .random-snapshot img { height:330px; }
+    .random-last { grid-column:span 7; margin-top:-12px; }
+    .random-last img { height:330px; }
+    .random-tag { display:inline-flex; align-items:center; gap:7px; margin:2px 0 9px 4px; color:var(--accent-2); font:10px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .random-tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor; }
+    @media (max-width:760px) {
+      .random-grid { grid-template-columns:1fr 1fr; gap:13px; }
+      .random-feature,.random-video-tall,.random-polaroid,.random-film,.random-snapshot,.random-last { grid-column:span 1; margin-top:0; transform:none; }
+      .random-feature,.random-film { grid-column:1 / -1; }
+      .random-feature img { height:300px; }
+      .random-video-tall video,.random-film video { height:250px; }
+      .random-polaroid img,.random-snapshot img,.random-last img { height:230px; }
+    }
+    @media (max-width:480px) {
       .random-grid { grid-template-columns:1fr; }
-      .random-grid .media-card img { height:300px; }
-      .random-grid .media-card:nth-child(2), .random-grid .media-card:nth-child(3) { transform:none; }
+      .random-feature,.random-video-tall,.random-polaroid,.random-film,.random-snapshot,.random-last { grid-column:1; }
+      .random-feature img,.random-polaroid img,.random-snapshot img,.random-last img { height:290px; }
+      .random-video-tall video,.random-film video { height:230px; }
     }
 
     /* Bento Specs */
@@ -777,30 +802,47 @@
     </div>
   </section>
 
-  <!-- RANDOM PHOTO ARCHIVE -->
+  <!-- RANDOM PHOTO + VIDEO ARCHIVE -->
   <section class="random-gallery">
     <div class="random-gallery-heading reveal">
       <span class="kicker">The unplanned moments</span>
       <h2>The Random Archive.</h2>
-      <p>Some of the best memories were never part of the plan. Just random days, familiar faces, and moments worth keeping.</p>
+      <p>Some memories are photos. Some are little clips you wish you could replay forever. Here is a bit of both.</p>
     </div>
     <div class="random-grid">
-      <div class="media-card reveal-left">
-        <img src="assets/random-1.jpeg" alt="Random memory one">
+      <article class="random-item random-feature reveal-left">
+        <span class="random-tag">A day worth keeping · Photo</span>
+        <img src="assets/random-1.jpeg" alt="A favorite random memory">
         <div class="media-caption"><span>RANDOM 01</span><span>FROM THE ARCHIVE</span></div>
-      </div>
-      <div class="media-card reveal-right">
-        <img src="assets/random-2.jpeg" alt="Random memory two">
-        <div class="media-caption"><span>RANDOM 02</span><span>NO PLAN, JUST A MEMORY</span></div>
-      </div>
-      <div class="media-card reveal-left">
-        <img src="assets/random-3.jpeg" alt="Random memory three">
+      </article>
+      <article class="random-item random-video-tall reveal-right">
+        <span class="random-tag">Play this one · Video</span>
+        <video controls playsinline preload="metadata" poster="assets/random-2.jpeg">
+          <source src="assets/Graduation project working videos.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+        <div class="media-caption"><span>RANDOM 02</span><span>THE BEHIND-THE-SCENES CUT</span></div>
+      </article>
+      <article class="random-item random-polaroid reveal-left">
+        <img src="assets/random-3.jpeg" alt="A candid random memory">
         <div class="media-caption"><span>RANDOM 03</span><span>ONE FOR THE CAMERA</span></div>
-      </div>
-      <div class="media-card reveal-right">
-        <img src="assets/random-4.jpeg" alt="Random memory four">
-        <div class="media-caption"><span>RANDOM 04</span><span>THE LITTLE MOMENTS</span></div>
-      </div>
+      </article>
+      <article class="random-item random-film reveal-right">
+        <span class="random-tag">A little moment in motion · Video</span>
+        <video controls playsinline preload="metadata" poster="assets/random-4.jpeg">
+          <source src="assets/WhatsApp Video 2026-12-18 at 9.47.08 PM.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+        <div class="media-caption"><span>RANDOM 04</span><span>PRESS PLAY, STAY A WHILE</span></div>
+      </article>
+      <article class="random-item random-snapshot reveal-left">
+        <img src="assets/random-2.jpeg" alt="Another random memory">
+        <div class="media-caption"><span>RANDOM 05</span><span>NO PLAN, JUST A MEMORY</span></div>
+      </article>
+      <article class="random-item random-last reveal-right">
+        <img src="assets/random-4.jpeg" alt="The little moments">
+        <div class="media-caption"><span>RANDOM 06</span><span>THE LITTLE MOMENTS</span></div>
+      </article>
     </div>
   </section>
 
