@@ -124,6 +124,61 @@
       transition: top 0.1s linear;
     }
 
+    /* Suspenseful birthday opening */
+    body.intro-locked { overflow: hidden; }
+    .intro-experience {
+      position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+      overflow: hidden; padding: 28px; background: #09090b; color: #f5f5f7;
+      isolation: isolate;
+    }
+    .intro-experience::before, .intro-experience::after {
+      content: ""; position: absolute; width: min(70vw, 760px); aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.08); border-radius: 50%; z-index: -1;
+      animation: introOrbit 18s linear infinite;
+    }
+    .intro-experience::after { width: min(48vw, 520px); animation-direction: reverse; border-color: rgba(255,92,53,.18); }
+    .intro-screen { width: min(1120px, 100%); text-align: center; }
+    .intro-eyebrow { color: var(--accent-2); font: 600 11px 'JetBrains Mono',monospace; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 30px; }
+    .ready-words { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: clamp(8px,2vw,28px); }
+    .ready-word {
+      display: block; font: 800 clamp(3rem,10vw,9.4rem)/.86 'Bricolage Grotesque',sans-serif;
+      letter-spacing: -.09em; text-transform: uppercase; color: #f5f5f7;
+      transform: translateY(70px) skewY(7deg); opacity: 0; animation: readyIn .8s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .ready-word:nth-child(2) { animation-delay: .16s; color: var(--accent); }
+    .ready-word:nth-child(3) { animation-delay: .32s; color: var(--accent-2); }
+    .intro-divider { height: 1px; width: min(620px,80%); margin: 34px auto 0; background: linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); transform: scaleX(0); transform-origin: center; animation: dividerIn .8s .5s ease forwards; }
+    .intro-button {
+      margin-top: 42px; padding: 17px 42px; border: 0; border-radius: 3px; cursor: pointer;
+      background: var(--accent-2); color: #101014; font: 800 18px 'Bricolage Grotesque',sans-serif;
+      letter-spacing: .08em; text-transform: uppercase; box-shadow: 7px 7px 0 var(--accent);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .intro-button:hover { transform: translate(3px,3px); box-shadow: 4px 4px 0 var(--accent); }
+    .intro-screen-next { display: none; }
+    .intro-experience.is-excited .intro-screen-ready { display: none; }
+    .intro-experience.is-excited .intro-screen-next { display: block; animation: excitedReveal .65s cubic-bezier(.16,1,.3,1) both; }
+    .excited-title { font: 800 clamp(4rem,15vw,13rem)/.82 'Bricolage Grotesque',sans-serif; letter-spacing: -.09em; text-transform: uppercase; }
+    .excited-title span { display: block; color: var(--accent); }
+    .excited-subtitle { margin-top: 30px; color: var(--accent-2); font: 600 12px 'JetBrains Mono',monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .intro-experience.leaving { animation: introLeave .8s ease forwards; pointer-events: none; }
+    body.intro-revealed .hero { visibility: visible; }
+    @keyframes readyIn { to { opacity: 1; transform: translateY(0) skewY(0); } }
+    @keyframes dividerIn { to { transform: scaleX(1); } }
+    @keyframes introOrbit { to { transform: rotate(360deg); } }
+    @keyframes excitedReveal { from { opacity: 0; transform: scale(.82) rotate(-3deg); filter: blur(12px); } to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); } }
+    @keyframes introLeave { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }
+    @media (max-width: 620px) {
+      .ready-words { grid-template-columns: 1fr; gap: 13px; }
+      .ready-word { font-size: clamp(4rem,17vw,7rem); }
+      .intro-divider { margin-top: 25px; }
+      .intro-button { margin-top: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-experience::before, .intro-experience::after, .ready-word, .intro-divider,
+      .intro-experience.is-excited .intro-screen-next { animation: none !important; opacity: 1; transform: none; }
+    }
+
     /* Main Container */
     section {
       position: relative;
@@ -533,6 +588,24 @@
 </head>
 <body>
 
+  <div class="intro-experience" id="introExperience" role="dialog" aria-modal="true" aria-label="Birthday surprise">
+    <div class="intro-screen intro-screen-ready">
+      <p class="intro-eyebrow">A little birthday surprise · 24.0</p>
+      <div class="ready-words" aria-label="Are you ready?">
+        <span class="ready-word">ARE</span>
+        <span class="ready-word">YOU</span>
+        <span class="ready-word">READY?</span>
+      </div>
+      <div class="intro-divider"></div>
+      <button class="intro-button" id="readyButton" type="button">YESS</button>
+    </div>
+    <div class="intro-screen intro-screen-next" aria-live="polite">
+      <p class="intro-eyebrow">Okay, here we go</p>
+      <h1 class="excited-title">EXCITED?<span>YESSS!</span></h1>
+      <p class="excited-subtitle">THE STORY STARTS NOW</p>
+    </div>
+  </div>
+
   <div class="progress-bar" id="progressBar"></div>
   <canvas id="confetti"></canvas>
 
@@ -856,9 +929,10 @@
 
       <div class="letter-box" id="letterBox">
         <p>Happy 24th birthday, Sama.</p>
-        <p>I just wanted to tell you honestly how proud I am of you. Seeing you grow from our BIS days and SCCI events, designing FIXR together, starting out at SOCFO, dealing with everything at 34ml, putting in the work in Maadi, and now landing at Cacola—you earned every single step of it.</p>
-        <p>I am genuinely glad to have someone like you in my life. I hope this new year brings you everything you have been working for and more. You are always the best anyone could ask for, and I wish you nothing but happiness, growth, and success in every step ahead.</p>
-        <p>To more life together, more memories, more laughs, and more success in your life. I hope we keep showing up for each other for a very, very long time.</p>
+        <p>I hope you know how much you mean to the people around you. One thing I really admire about you is that you show up. You do it for all of us, time and time again, whether it's the big moments or the little things that people might not even notice. And honestly, that matters more than you probably realise.</p>
+        <p>Having you around is a blessing. You bring a kind of comfort and good energy that makes things feel a little lighter, and I'm genuinely grateful for all the memories, laughs, conversations, and moments we've shared.</p>
+        <p>They say the sky is not less beautiful because it changes every day, and I think that's a little like you: always growing, always becoming, and still making the world around you brighter. I hope life gives you every beautiful thing you deserve, more reasons to smile, and all the happiness your heart can hold.</p>
+        <p>Keep being you, and never forget that you have people who are always happy to show up for you, too. I wish you the best life, Sama. Truly.</p>
       </div>
     </div>
   </section>
@@ -868,6 +942,20 @@
   </footer>
 
   <script>
+    // Birthday suspense: YESS -> EXCITED? YESSS! -> original story.
+    document.body.classList.add('intro-locked');
+    const introExperience = document.getElementById('introExperience');
+    const readyButton = document.getElementById('readyButton');
+    readyButton.addEventListener('click', () => {
+      introExperience.classList.add('is-excited');
+      window.setTimeout(() => {
+        introExperience.classList.add('leaving');
+        document.body.classList.remove('intro-locked');
+        document.body.classList.add('intro-revealed');
+        window.setTimeout(() => introExperience.remove(), 850);
+      }, 1750);
+    });
+
     // Scroll Progress & Zamalek Bicycle Track
     const progressBar = document.getElementById('progressBar');
     const bikeRider = document.getElementById('bikeRider');
